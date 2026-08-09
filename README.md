@@ -16,13 +16,19 @@ dependencies:
 
 ```sh
 shards install
-./scripts/download_ffi.sh   # fetches libliter_llm_ffi.so/.dylib/.dll
+lib/liter-llm/scripts/download_ffi.sh   # stages lib/liter-llm/.lib/
 ```
+
+> `shards install` clones the shard into `lib/liter-llm/`; `download_ffi.sh` lives
+> there and stages the native library into the shard's own `.lib/`.
 
 ## Usage
 
+Link against the staged native library (note the `lib/liter-llm/.lib` path — relative
+to your project root, not the shard):
+
 ```sh
-crystal build --link-flags="-L.lib -Wl,-rpath,$(pwd)/.lib" src/app.cr
+crystal build --link-flags="-L$PWD/lib/liter-llm/.lib -Wl,-rpath,$PWD/lib/liter-llm/.lib" src/app.cr
 ```
 
 ```crystal

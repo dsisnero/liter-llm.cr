@@ -1125,7 +1125,10 @@ module LiterLlm
     getter content : UserContent?
     # Optional name for the system message source.
     getter name : String?
-    def initialize
+    def initialize(
+      @content : UserContent? = nil,
+      @name : String? = nil
+    )
     end
   end
 
@@ -1136,7 +1139,10 @@ module LiterLlm
     getter content : UserContent?
     # Optional name for the user.
     getter name : String?
-    def initialize
+    def initialize(
+      @content : UserContent? = nil,
+      @name : String? = nil
+    )
     end
   end
 
@@ -1147,7 +1153,10 @@ module LiterLlm
     getter url : String = ""
     # Detail level: low (512x512), high (2x2 tiles), or auto (model-selected).
     getter detail : ImageDetail?
-    def initialize
+    def initialize(
+      @url : String = "",
+      @detail : ImageDetail? = nil
+    )
     end
   end
 
@@ -1158,7 +1167,10 @@ module LiterLlm
     getter data : String = ""
     # MIME type (e.g., "application/pdf", "text/csv").
     getter media_type : String = ""
-    def initialize
+    def initialize(
+      @data : String = "",
+      @media_type : String = ""
+    )
     end
   end
 
@@ -1169,7 +1181,10 @@ module LiterLlm
     getter data : String = ""
     # Audio format (e.g., "wav", "mp3", "ogg").
     getter format : String = ""
-    def initialize
+    def initialize(
+      @data : String = "",
+      @format : String = ""
+    )
     end
   end
 
@@ -1191,7 +1206,14 @@ module LiterLlm
     # Reasoning/thinking tokens returned by the provider, if any (e.g. DeepSeek R1, Qwen
     # `reasoning_content`, or Anthropic extended thinking).
     getter reasoning_content : String?
-    def initialize
+    def initialize(
+      @content : AssistantContent? = nil,
+      @name : String? = nil,
+      @tool_calls : Array(ToolCall)? = nil,
+      @refusal : String? = nil,
+      @function_call : FunctionCall? = nil,
+      @reasoning_content : String? = nil
+    )
     end
   end
 
@@ -1209,7 +1231,11 @@ module LiterLlm
     getter tool_call_id : String = ""
     # Optional tool/function name.
     getter name : String?
-    def initialize
+    def initialize(
+      @content : UserContent? = nil,
+      @tool_call_id : String = "",
+      @name : String? = nil
+    )
     end
   end
 
@@ -1220,7 +1246,10 @@ module LiterLlm
     getter content : String = ""
     # Optional name for the developer message source.
     getter name : String?
-    def initialize
+    def initialize(
+      @content : String = "",
+      @name : String? = nil
+    )
     end
   end
 
@@ -1229,7 +1258,10 @@ module LiterLlm
     include JSON::Serializable
     getter content : String = ""
     getter name : String = ""
-    def initialize
+    def initialize(
+      @content : String = "",
+      @name : String = ""
+    )
     end
   end
 
@@ -1241,7 +1273,10 @@ module LiterLlm
     getter tool_type : ToolType = ToolType::Function
     # Function definition with name, description, and JSON schema parameters.
     getter function : FunctionDefinition = FunctionDefinition.from_json("{}")
-    def initialize
+    def initialize(
+      @tool_type : ToolType = ToolType::Function,
+      @function : FunctionDefinition = FunctionDefinition.from_json("{}")
+    )
     end
   end
 
@@ -1256,7 +1291,12 @@ module LiterLlm
     getter parameters : JSON::Any?
     # If true, enforce strict JSON schema validation for arguments.
     getter strict : Bool?
-    def initialize
+    def initialize(
+      @name : String = "",
+      @description : String? = nil,
+      @parameters : JSON::Any? = nil,
+      @strict : Bool? = nil
+    )
     end
   end
 
@@ -1270,7 +1310,11 @@ module LiterLlm
     getter call_type : ToolType = ToolType::Function
     # Function name and arguments.
     getter function : FunctionCall = FunctionCall.from_json("{}")
-    def initialize
+    def initialize(
+      @id : String = "",
+      @call_type : ToolType = ToolType::Function,
+      @function : FunctionCall = FunctionCall.from_json("{}")
+    )
     end
   end
 
@@ -1281,7 +1325,10 @@ module LiterLlm
     getter name : String = ""
     # Arguments as a JSON string (parse with serde_json::from_str).
     getter arguments : String = ""
-    def initialize
+    def initialize(
+      @name : String = "",
+      @arguments : String = ""
+    )
     end
   end
 
@@ -1293,7 +1340,10 @@ module LiterLlm
     getter choice_type : ToolType = ToolType::Function
     # The specific function to invoke.
     getter function : SpecificFunction = SpecificFunction.from_json("{}")
-    def initialize
+    def initialize(
+      @choice_type : ToolType = ToolType::Function,
+      @function : SpecificFunction = SpecificFunction.from_json("{}")
+    )
     end
   end
 
@@ -1302,7 +1352,9 @@ module LiterLlm
     include JSON::Serializable
     # Function name.
     getter name : String = ""
-    def initialize
+    def initialize(
+      @name : String = ""
+    )
     end
   end
 
@@ -1317,7 +1369,12 @@ module LiterLlm
     getter schema : JSON::Any = JSON::Any.new(nil)
     # If true, enforce strict schema validation.
     getter strict : Bool?
-    def initialize
+    def initialize(
+      @name : String = "",
+      @description : String? = nil,
+      @schema : JSON::Any = JSON::Any.new(nil),
+      @strict : Bool? = nil
+    )
     end
   end
 
@@ -1334,7 +1391,12 @@ module LiterLlm
     # at the provider's discounted cache-read rate. Absent when the provider
     # does not return prompt-token details.
     getter prompt_tokens_details : PromptTokensDetails?
-    def initialize
+    def initialize(
+      @prompt_tokens : UInt64 = 0,
+      @completion_tokens : UInt64 = 0,
+      @total_tokens : UInt64 = 0,
+      @prompt_tokens_details : PromptTokensDetails? = nil
+    )
     end
   end
 
@@ -1350,7 +1412,10 @@ module LiterLlm
     getter cached_tokens : UInt64 = 0
     # Audio input tokens present in the prompt. Defaults to 0 when absent.
     getter audio_tokens : UInt64 = 0
-    def initialize
+    def initialize(
+      @cached_tokens : UInt64 = 0,
+      @audio_tokens : UInt64 = 0
+    )
     end
   end
 
@@ -1406,7 +1471,29 @@ module LiterLlm
     # Provider-specific extra parameters merged into the request body.
     # Use for guardrails, safety settings, grounding config, etc.
     getter extra_body : JSON::Any?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @messages : Array(Message) = [] of Message,
+      @temperature : Float64? = nil,
+      @top_p : Float64? = nil,
+      @n : UInt32? = nil,
+      @stream : Bool? = nil,
+      @stop : StopSequence? = nil,
+      @max_tokens : UInt64? = nil,
+      @presence_penalty : Float64? = nil,
+      @frequency_penalty : Float64? = nil,
+      @logit_bias : Hash(String, Float64)? = nil,
+      @user : String? = nil,
+      @tools : Array(ChatCompletionTool)? = nil,
+      @tool_choice : ToolChoice? = nil,
+      @parallel_tool_calls : Bool? = nil,
+      @response_format : ResponseFormat? = nil,
+      @stream_options : StreamOptions? = nil,
+      @seed : Int64? = nil,
+      @reasoning_effort : ReasoningEffort? = nil,
+      @modalities : Array(Modality)? = nil,
+      @extra_body : JSON::Any? = nil
+    )
     end
   end
 
@@ -1415,7 +1502,9 @@ module LiterLlm
     include JSON::Serializable
     # If true, include token usage in the final stream chunk.
     getter include_usage : Bool?
-    def initialize
+    def initialize(
+      @include_usage : Bool? = nil
+    )
     end
   end
 
@@ -1439,7 +1528,16 @@ module LiterLlm
     getter system_fingerprint : String?
     # Service tier used (OpenAI-specific).
     getter service_tier : String?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @created : UInt64 = 0,
+      @model : String = "",
+      @choices : Array(Choice) = [] of Choice,
+      @usage : Usage? = nil,
+      @system_fingerprint : String? = nil,
+      @service_tier : String? = nil
+    )
     end
   end
 
@@ -1452,7 +1550,11 @@ module LiterLlm
     getter message : AssistantMessage = AssistantMessage.from_json("{}")
     # Why the model stopped generating (stop, length, tool_calls, content_filter, etc.).
     getter finish_reason : FinishReason?
-    def initialize
+    def initialize(
+      @index : UInt32 = 0,
+      @message : AssistantMessage = AssistantMessage.from_json("{}"),
+      @finish_reason : FinishReason? = nil
+    )
     end
   end
 
@@ -1476,7 +1578,16 @@ module LiterLlm
     getter system_fingerprint : String?
     # Service tier used (OpenAI-specific).
     getter service_tier : String?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @created : UInt64 = 0,
+      @model : String = "",
+      @choices : Array(StreamChoice) = [] of StreamChoice,
+      @usage : Usage? = nil,
+      @system_fingerprint : String? = nil,
+      @service_tier : String? = nil
+    )
     end
   end
 
@@ -1489,7 +1600,11 @@ module LiterLlm
     getter delta : StreamDelta = StreamDelta.from_json("{}")
     # Why the stream ended (present only in final chunk).
     getter finish_reason : FinishReason?
-    def initialize
+    def initialize(
+      @index : UInt32 = 0,
+      @delta : StreamDelta = StreamDelta.from_json("{}"),
+      @finish_reason : FinishReason? = nil
+    )
     end
   end
 
@@ -1508,7 +1623,14 @@ module LiterLlm
     getter refusal : String?
     # Partial reasoning/thinking tokens (OpenAI-compatible extension used by DeepSeek R1, Qwen, etc.).
     getter reasoning_content : String?
-    def initialize
+    def initialize(
+      @role : String? = nil,
+      @content : String? = nil,
+      @tool_calls : Array(StreamToolCall)? = nil,
+      @function_call : StreamFunctionCall? = nil,
+      @refusal : String? = nil,
+      @reasoning_content : String? = nil
+    )
     end
   end
 
@@ -1524,7 +1646,12 @@ module LiterLlm
     getter call_type : ToolType?
     # Partial function name and arguments.
     getter function : StreamFunctionCall?
-    def initialize
+    def initialize(
+      @index : UInt32 = 0,
+      @id : String? = nil,
+      @call_type : ToolType? = nil,
+      @function : StreamFunctionCall? = nil
+    )
     end
   end
 
@@ -1535,7 +1662,10 @@ module LiterLlm
     getter name : String?
     # Partial JSON arguments chunk.
     getter arguments : String?
-    def initialize
+    def initialize(
+      @name : String? = nil,
+      @arguments : String? = nil
+    )
     end
   end
 
@@ -1552,7 +1682,13 @@ module LiterLlm
     getter dimensions : UInt32?
     # User identifier for request tracking.
     getter user : String?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @input : EmbeddingInput? = nil,
+      @encoding_format : EmbeddingFormat? = nil,
+      @dimensions : UInt32? = nil,
+      @user : String? = nil
+    )
     end
   end
 
@@ -1568,7 +1704,12 @@ module LiterLlm
     getter model : String = ""
     # Token usage (input tokens only; embeddings have zero output tokens).
     getter usage : Usage?
-    def initialize
+    def initialize(
+      @object : String = "",
+      @data : Array(EmbeddingObject) = [] of EmbeddingObject,
+      @model : String = "",
+      @usage : Usage? = nil
+    )
     end
   end
 
@@ -1587,7 +1728,11 @@ module LiterLlm
     getter embedding : Array(Float32) = [] of Float32
     # Index in the batch (corresponds to input order).
     getter index : UInt32 = 0
-    def initialize
+    def initialize(
+      @object : String = "",
+      @embedding : Array(Float32) = [] of Float32,
+      @index : UInt32 = 0
+    )
     end
   end
 
@@ -1610,7 +1755,16 @@ module LiterLlm
     getter response_format : String?
     # User identifier for request tracking.
     getter user : String?
-    def initialize
+    def initialize(
+      @prompt : String = "",
+      @model : String? = nil,
+      @n : UInt32? = nil,
+      @size : String? = nil,
+      @quality : String? = nil,
+      @style : String? = nil,
+      @response_format : String? = nil,
+      @user : String? = nil
+    )
     end
   end
 
@@ -1621,7 +1775,10 @@ module LiterLlm
     getter created : UInt64 = 0
     # List of generated images.
     getter data : Array(Image) = [] of Image
-    def initialize
+    def initialize(
+      @created : UInt64 = 0,
+      @data : Array(Image) = [] of Image
+    )
     end
   end
 
@@ -1634,7 +1791,11 @@ module LiterLlm
     getter b64_json : String?
     # The final prompt used to generate the image (DALL-E 3).
     getter revised_prompt : String?
-    def initialize
+    def initialize(
+      @url : String? = nil,
+      @b64_json : String? = nil,
+      @revised_prompt : String? = nil
+    )
     end
   end
 
@@ -1648,6 +1809,11 @@ module LiterLlm
     getter mime : String = ""
     # Decoded base64 payload.
     getter data : Array(UInt8) = [] of UInt8
+    def initialize(
+      @mime : String = "",
+      @data : Bytes = [] of UInt8
+    )
+    end
   end
 
   # Request to generate speech audio from text.
@@ -1663,7 +1829,13 @@ module LiterLlm
     getter response_format : String?
     # Playback speed in `[0.25, 4.0]`. Defaults to 1.0.
     getter speed : Float64?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @input : String = "",
+      @voice : String = "",
+      @response_format : String? = nil,
+      @speed : Float64? = nil
+    )
     end
   end
 
@@ -1682,7 +1854,14 @@ module LiterLlm
     getter response_format : String?
     # Sampling temperature in `[0.0, 1.0]`. Higher increases variability. Defaults to 0.
     getter temperature : Float64?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @file : String = "",
+      @language : String? = nil,
+      @prompt : String? = nil,
+      @response_format : String? = nil,
+      @temperature : Float64? = nil
+    )
     end
   end
 
@@ -1697,7 +1876,12 @@ module LiterLlm
     getter duration : Float64?
     # Detailed segment-level transcription (if response_format is "verbose_json").
     getter segments : Array(TranscriptionSegment)?
-    def initialize
+    def initialize(
+      @text : String = "",
+      @language : String? = nil,
+      @duration : Float64? = nil,
+      @segments : Array(TranscriptionSegment)? = nil
+    )
     end
   end
 
@@ -1713,7 +1897,12 @@ module LiterLlm
     getter end_ : Float64 = 0.0
     # Transcribed text for this segment.
     getter text : String = ""
-    def initialize
+    def initialize(
+      @id : UInt32 = 0,
+      @start : Float64 = 0.0,
+      @end_ : Float64 = 0.0,
+      @text : String = ""
+    )
     end
   end
 
@@ -1724,7 +1913,10 @@ module LiterLlm
     getter input : ModerationInput?
     # Model ID (e.g., `"text-moderation-latest"`). Optional; API uses default if unset.
     getter model : String?
-    def initialize
+    def initialize(
+      @input : ModerationInput? = nil,
+      @model : String? = nil
+    )
     end
   end
 
@@ -1737,7 +1929,11 @@ module LiterLlm
     getter model : String = ""
     # Results for each input string.
     getter results : Array(ModerationResult) = [] of ModerationResult
-    def initialize
+    def initialize(
+      @id : String = "",
+      @model : String = "",
+      @results : Array(ModerationResult) = [] of ModerationResult
+    )
     end
   end
 
@@ -1750,7 +1946,11 @@ module LiterLlm
     getter categories : ModerationCategories = ModerationCategories.from_json("{}")
     # Confidence scores for each category.
     getter category_scores : ModerationCategoryScores = ModerationCategoryScores.from_json("{}")
-    def initialize
+    def initialize(
+      @flagged : Bool = false,
+      @categories : ModerationCategories = ModerationCategories.from_json("{}"),
+      @category_scores : ModerationCategoryScores = ModerationCategoryScores.from_json("{}")
+    )
     end
   end
 
@@ -1786,7 +1986,19 @@ module LiterLlm
     getter harassment_threatening : Bool = false
     # Non-graphic violence.
     getter violence : Bool = false
-    def initialize
+    def initialize(
+      @sexual : Bool = false,
+      @hate : Bool = false,
+      @harassment : Bool = false,
+      @self_harm : Bool = false,
+      @sexual_minors : Bool = false,
+      @hate_threatening : Bool = false,
+      @violence_graphic : Bool = false,
+      @self_harm_intent : Bool = false,
+      @self_harm_instructions : Bool = false,
+      @harassment_threatening : Bool = false,
+      @violence : Bool = false
+    )
     end
   end
 
@@ -1822,7 +2034,19 @@ module LiterLlm
     getter harassment_threatening : Float64 = 0.0
     # Non-graphic violence score.
     getter violence : Float64 = 0.0
-    def initialize
+    def initialize(
+      @sexual : Float64 = 0.0,
+      @hate : Float64 = 0.0,
+      @harassment : Float64 = 0.0,
+      @self_harm : Float64 = 0.0,
+      @sexual_minors : Float64 = 0.0,
+      @hate_threatening : Float64 = 0.0,
+      @violence_graphic : Float64 = 0.0,
+      @self_harm_intent : Float64 = 0.0,
+      @self_harm_instructions : Float64 = 0.0,
+      @harassment_threatening : Float64 = 0.0,
+      @violence : Float64 = 0.0
+    )
     end
   end
 
@@ -1839,7 +2063,13 @@ module LiterLlm
     getter top_n : UInt32?
     # Include the document content in results. Defaults to false.
     getter return_documents : Bool?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @query : String = "",
+      @documents : Array(RerankDocument) = [] of RerankDocument,
+      @top_n : UInt32? = nil,
+      @return_documents : Bool? = nil
+    )
     end
   end
 
@@ -1852,7 +2082,11 @@ module LiterLlm
     getter results : Array(RerankResult) = [] of RerankResult
     # Optional metadata about the reranking operation.
     getter meta : JSON::Any?
-    def initialize
+    def initialize(
+      @id : String? = nil,
+      @results : Array(RerankResult) = [] of RerankResult,
+      @meta : JSON::Any? = nil
+    )
     end
   end
 
@@ -1865,7 +2099,11 @@ module LiterLlm
     getter relevance_score : Float64 = 0.0
     # Original document content (if `return_documents` was true).
     getter document : RerankResultDocument?
-    def initialize
+    def initialize(
+      @index : UInt32 = 0,
+      @relevance_score : Float64 = 0.0,
+      @document : RerankResultDocument? = nil
+    )
     end
   end
 
@@ -1874,7 +2112,9 @@ module LiterLlm
     include JSON::Serializable
     # Document text.
     getter text : String = ""
-    def initialize
+    def initialize(
+      @text : String = ""
+    )
     end
   end
 
@@ -1891,7 +2131,13 @@ module LiterLlm
     getter search_domain_filter : Array(String)?
     # Country code for localized results (ISO 3166-1 alpha-2, e.g., `"US"`, `"FR"`).
     getter country : String?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @query : String = "",
+      @max_results : UInt32? = nil,
+      @search_domain_filter : Array(String)? = nil,
+      @country : String? = nil
+    )
     end
   end
 
@@ -1902,7 +2148,10 @@ module LiterLlm
     getter results : Array(SearchResult) = [] of SearchResult
     # Model/provider that performed the search.
     getter model : String = ""
-    def initialize
+    def initialize(
+      @results : Array(SearchResult) = [] of SearchResult,
+      @model : String = ""
+    )
     end
   end
 
@@ -1917,7 +2166,12 @@ module LiterLlm
     getter snippet : String = ""
     # Publication or last-updated date, if available.
     getter date : String?
-    def initialize
+    def initialize(
+      @title : String = "",
+      @url : String = "",
+      @snippet : String = "",
+      @date : String? = nil
+    )
     end
   end
 
@@ -1932,7 +2186,12 @@ module LiterLlm
     getter pages : Array(UInt32)?
     # Whether to include base64-encoded images of each processed page.
     getter include_image_base64 : Bool?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @document : OcrDocument = OcrDocument.from_json("{\"type\": \"document_url\"}"),
+      @pages : Array(UInt32)? = nil,
+      @include_image_base64 : Bool? = nil
+    )
     end
   end
 
@@ -1945,7 +2204,11 @@ module LiterLlm
     getter model : String = ""
     # Token usage, if reported by the provider.
     getter usage : Usage?
-    def initialize
+    def initialize(
+      @pages : Array(OcrPage) = [] of OcrPage,
+      @model : String = "",
+      @usage : Usage? = nil
+    )
     end
   end
 
@@ -1960,7 +2223,12 @@ module LiterLlm
     getter images : Array(OcrImage)?
     # Page dimensions in pixels, if available.
     getter dimensions : PageDimensions?
-    def initialize
+    def initialize(
+      @index : UInt32 = 0,
+      @markdown : String = "",
+      @images : Array(OcrImage)? = nil,
+      @dimensions : PageDimensions? = nil
+    )
     end
   end
 
@@ -1971,7 +2239,10 @@ module LiterLlm
     getter id : String = ""
     # Base64-encoded image data (if `include_image_base64` was true).
     getter image_base64 : String?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @image_base64 : String? = nil
+    )
     end
   end
 
@@ -1982,7 +2253,10 @@ module LiterLlm
     getter width : UInt32 = 0
     # Height in pixels.
     getter height : UInt32 = 0
-    def initialize
+    def initialize(
+      @width : UInt32 = 0,
+      @height : UInt32 = 0
+    )
     end
   end
 
@@ -1995,7 +2269,10 @@ module LiterLlm
     getter object : String = ""
     # List of available models.
     getter data : Array(ModelObject) = [] of ModelObject
-    def initialize
+    def initialize(
+      @object : String = "",
+      @data : Array(ModelObject) = [] of ModelObject
+    )
     end
   end
 
@@ -2016,7 +2293,12 @@ module LiterLlm
     # Organization or entity that owns the model.
     # Defaults to empty when a provider omits the field.
     getter owned_by : String = ""
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @created : UInt64 = 0,
+      @owned_by : String = ""
+    )
     end
   end
 
@@ -2030,7 +2312,11 @@ module LiterLlm
     getter purpose : FilePurpose = FilePurpose::Assistants
     # Optional filename to associate with the upload.
     getter filename : String?
-    def initialize
+    def initialize(
+      @file : String = "",
+      @purpose : FilePurpose = FilePurpose::Assistants,
+      @filename : String? = nil
+    )
     end
   end
 
@@ -2051,7 +2337,15 @@ module LiterLlm
     getter purpose : String = ""
     # Processing status (e.g., `"uploaded"`, `"processed"`).
     getter status : String?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @bytes : UInt64 = 0,
+      @created_at : UInt64 = 0,
+      @filename : String = "",
+      @purpose : String = "",
+      @status : String? = nil
+    )
     end
   end
 
@@ -2064,7 +2358,11 @@ module LiterLlm
     getter data : Array(FileObject) = [] of FileObject
     # Whether more results are available.
     getter has_more : Bool?
-    def initialize
+    def initialize(
+      @object : String = "",
+      @data : Array(FileObject) = [] of FileObject,
+      @has_more : Bool? = nil
+    )
     end
   end
 
@@ -2077,7 +2375,11 @@ module LiterLlm
     getter limit : UInt32?
     # Pagination cursor: return results after this file ID.
     getter after : String?
-    def initialize
+    def initialize(
+      @purpose : String? = nil,
+      @limit : UInt32? = nil,
+      @after : String? = nil
+    )
     end
   end
 
@@ -2090,7 +2392,11 @@ module LiterLlm
     getter object : String = ""
     # Confirmation that the resource was deleted.
     getter deleted : Bool = false
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @deleted : Bool = false
+    )
     end
   end
 
@@ -2105,7 +2411,12 @@ module LiterLlm
     getter completion_window : String = ""
     # Optional metadata to attach to the batch.
     getter metadata : JSON::Any?
-    def initialize
+    def initialize(
+      @input_file_id : String = "",
+      @endpoint : String = "",
+      @completion_window : String = "",
+      @metadata : JSON::Any? = nil
+    )
     end
   end
 
@@ -2140,7 +2451,22 @@ module LiterLlm
     getter request_counts : BatchRequestCounts?
     # Metadata attached to the batch.
     getter metadata : JSON::Any?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @endpoint : String = "",
+      @input_file_id : String = "",
+      @completion_window : String = "",
+      @status : BatchStatus = BatchStatus::Validating,
+      @output_file_id : String? = nil,
+      @error_file_id : String? = nil,
+      @created_at : UInt64 = 0,
+      @completed_at : UInt64? = nil,
+      @failed_at : UInt64? = nil,
+      @expired_at : UInt64? = nil,
+      @request_counts : BatchRequestCounts? = nil,
+      @metadata : JSON::Any? = nil
+    )
     end
   end
 
@@ -2153,7 +2479,11 @@ module LiterLlm
     getter completed : UInt64 = 0
     # Failed requests.
     getter failed : UInt64 = 0
-    def initialize
+    def initialize(
+      @total : UInt64 = 0,
+      @completed : UInt64 = 0,
+      @failed : UInt64 = 0
+    )
     end
   end
 
@@ -2170,7 +2500,13 @@ module LiterLlm
     getter first_id : String?
     # Last batch ID in the result set (for pagination).
     getter last_id : String?
-    def initialize
+    def initialize(
+      @object : String = "",
+      @data : Array(BatchObject) = [] of BatchObject,
+      @has_more : Bool? = nil,
+      @first_id : String? = nil,
+      @last_id : String? = nil
+    )
     end
   end
 
@@ -2181,7 +2517,10 @@ module LiterLlm
     getter limit : UInt32?
     # Pagination cursor: return results after this batch ID.
     getter after : String?
-    def initialize
+    def initialize(
+      @limit : UInt32? = nil,
+      @after : String? = nil
+    )
     end
   end
 
@@ -2206,7 +2545,16 @@ module LiterLlm
     #
     # Managed by the client layer — do not set directly.
     getter stream : Bool?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @input : JSON::Any = JSON::Any.new(nil),
+      @instructions : String? = nil,
+      @tools : Array(ResponseTool)? = nil,
+      @temperature : Float64? = nil,
+      @max_output_tokens : UInt64? = nil,
+      @metadata : JSON::Any? = nil,
+      @stream : Bool? = nil
+    )
     end
   end
 
@@ -2218,7 +2566,10 @@ module LiterLlm
     getter tool_type : String = ""
     # Tool configuration (flattened into the object).
     getter config : JSON::Any = JSON::Any.new(nil)
-    def initialize
+    def initialize(
+      @tool_type : String = "",
+      @config : JSON::Any = JSON::Any.new(nil)
+    )
     end
   end
 
@@ -2241,7 +2592,16 @@ module LiterLlm
     getter usage : ResponseUsage?
     # Error details (if status is "failed").
     getter error : JSON::Any?
-    def initialize
+    def initialize(
+      @id : String = "",
+      @object : String = "",
+      @created_at : UInt64 = 0,
+      @model : String = "",
+      @status : String = "",
+      @output : Array(ResponseOutputItem) = [] of ResponseOutputItem,
+      @usage : ResponseUsage? = nil,
+      @error : JSON::Any? = nil
+    )
     end
   end
 
@@ -2253,7 +2613,10 @@ module LiterLlm
     getter item_type : String = ""
     # Output content (flattened into the object).
     getter content : JSON::Any = JSON::Any.new(nil)
-    def initialize
+    def initialize(
+      @item_type : String = "",
+      @content : JSON::Any = JSON::Any.new(nil)
+    )
     end
   end
 
@@ -2266,7 +2629,11 @@ module LiterLlm
     getter output_tokens : UInt64 = 0
     # Total tokens used.
     getter total_tokens : UInt64 = 0
-    def initialize
+    def initialize(
+      @input_tokens : UInt64 = 0,
+      @output_tokens : UInt64 = 0,
+      @total_tokens : UInt64 = 0
+    )
     end
   end
 
@@ -2321,7 +2688,26 @@ module LiterLlm
     getter health_check_secs : UInt64?
     # AWS Bedrock configuration (region, credentials, cross-region routing).
     getter bedrock : BedrockConfig?
-    def initialize
+    def initialize(
+      @model : String = "",
+      @api_key : String? = nil,
+      @base_url : String? = nil,
+      @timeout_secs : UInt64? = nil,
+      @max_retries : UInt32? = nil,
+      @temperature : Float64? = nil,
+      @max_tokens : UInt64? = nil,
+      @load_env : Bool? = nil,
+      @headers : Hash(String, String)? = nil,
+      @providers : Array(LlmProviderConfig)? = nil,
+      @cache : LlmCacheConfig? = nil,
+      @budget : LlmBudgetConfig? = nil,
+      @rate_limit : LlmRateLimitConfig? = nil,
+      @cost_tracking : Bool? = nil,
+      @tracing : Bool? = nil,
+      @cooldown_secs : UInt64? = nil,
+      @health_check_secs : UInt64? = nil,
+      @bedrock : BedrockConfig? = nil
+    )
     end
   end
 
@@ -2336,7 +2722,12 @@ module LiterLlm
     getter backend : String?
     # Backend-specific configuration key/value pairs.
     getter backend_config : Hash(String, String)?
-    def initialize
+    def initialize(
+      @max_entries : UInt64? = nil,
+      @ttl_seconds : UInt64? = nil,
+      @backend : String? = nil,
+      @backend_config : Hash(String, String)? = nil
+    )
     end
   end
 
@@ -2349,7 +2740,11 @@ module LiterLlm
     getter model_limits : Hash(String, Float64)?
     # Enforcement mode: `"hard"` (reject over-budget requests) or `"soft"` (log only).
     getter enforcement : String?
-    def initialize
+    def initialize(
+      @global_limit : Float64? = nil,
+      @model_limits : Hash(String, Float64)? = nil,
+      @enforcement : String? = nil
+    )
     end
   end
 
@@ -2362,7 +2757,11 @@ module LiterLlm
     getter tpm : UInt64?
     # Rate limit window, in seconds.
     getter window_seconds : UInt64?
-    def initialize
+    def initialize(
+      @rpm : UInt32? = nil,
+      @tpm : UInt64? = nil,
+      @window_seconds : UInt64? = nil
+    )
     end
   end
 
@@ -2377,7 +2776,12 @@ module LiterLlm
     getter auth_header : String?
     # Model name prefixes routed to this provider (e.g. `["my-provider/"]`).
     getter model_prefixes : Array(String) = [] of String
-    def initialize
+    def initialize(
+      @name : String = "",
+      @base_url : String = "",
+      @auth_header : String? = nil,
+      @model_prefixes : Array(String) = [] of String
+    )
     end
   end
 
@@ -2399,7 +2803,13 @@ module LiterLlm
     getter secret_access_key : String?
     # Explicit AWS session token (temporary credentials).
     getter session_token : String?
-    def initialize
+    def initialize(
+      @region : String? = nil,
+      @cross_region_prefix : String? = nil,
+      @access_key_id : String? = nil,
+      @secret_access_key : String? = nil,
+      @session_token : String? = nil
+    )
     end
   end
 
@@ -2417,7 +2827,12 @@ module LiterLlm
     getter backoff_multiplier : Float32 = 1.5
     # Optional timeout in seconds — polling fails if this duration is exceeded.
     getter timeout_secs : Float64?
-    def initialize
+    def initialize(
+      @initial_interval_secs : Float64 = 5.0,
+      @max_interval_secs : Float64 = 60.0,
+      @backoff_multiplier : Float32 = 1.5,
+      @timeout_secs : Float64? = nil
+    )
     end
   end
 
@@ -2437,7 +2852,7 @@ module LiterLlm
   # async closures and streaming tasks. Pre-computed auth headers and extra
   # headers are cached at construction to avoid redundant encoding on every request.
   class DefaultClient
-    # Wraps the owned FFI handle; do not construct directly.
+    # Wraps the FFI handle; do not construct directly.
     def initialize(@handle : Void*)
     end
     # Raw handle for passing back across the C ABI.
@@ -2744,7 +3159,12 @@ module LiterLlm
     getter auth_header : AuthHeaderFormat = AuthHeaderFormat::Bearer.new
     # Model name prefixes that route to this provider (e.g., `["my-"]`).
     getter model_prefixes : Array(String) = [] of String
-    def initialize
+    def initialize(
+      @name : String = "",
+      @base_url : String = "",
+      @auth_header : AuthHeaderFormat = AuthHeaderFormat::Bearer.new,
+      @model_prefixes : Array(String) = [] of String
+    )
     end
   end
 
@@ -2787,7 +3207,15 @@ module LiterLlm
     getter audio_out : Bool = false
     # The provider accepts video as input.
     getter video_in : Bool = false
-    def initialize
+    def initialize(
+      @vision : Bool = false,
+      @reasoning : Bool = false,
+      @structured_output : Bool = false,
+      @function_calling : Bool = false,
+      @audio_in : Bool = false,
+      @audio_out : Bool = false,
+      @video_in : Bool = false
+    )
     end
   end
 
@@ -2815,7 +3243,15 @@ module LiterLlm
     # to the name this provider expects (e.g. `"max_tokens"`).  Applied
     # automatically by `ConfigDrivenProvider::transform_request`.
     getter param_mappings : Hash(String, String)?
-    def initialize
+    def initialize(
+      @name : String = "",
+      @display_name : String? = nil,
+      @base_url : String? = nil,
+      @auth : AuthConfig? = nil,
+      @endpoints : Array(String)? = nil,
+      @model_prefixes : Array(String)? = nil,
+      @param_mappings : Hash(String, String)? = nil
+    )
     end
   end
 
@@ -2829,7 +3265,10 @@ module LiterLlm
     # Name of the environment variable that holds the API key (e.g. `"OPENAI_API_KEY"`).
     # Holds the variable name, never the secret value.
     getter env_var : String?
-    def initialize
+    def initialize(
+      @auth_type : AuthType = AuthType::Bearer,
+      @env_var : String? = nil
+    )
     end
   end
 
@@ -2880,7 +3319,27 @@ module LiterLlm
     # Context-tiered pricing overrides, sorted by ascending
     # `min_context_tokens`. Empty when the model has flat pricing.
     getter tiers : Array(ModelTier) = [] of ModelTier
-    def initialize
+    def initialize(
+      @input_cost_per_token : Float64 = 0.0,
+      @output_cost_per_token : Float64 = 0.0,
+      @cache_read_input_token_cost : Float64? = nil,
+      @cache_creation_input_token_cost : Float64? = nil,
+      @input_cost_per_audio_token : Float64? = nil,
+      @output_cost_per_audio_token : Float64? = nil,
+      @output_cost_per_reasoning_token : Float64? = nil,
+      @max_tokens : UInt64? = nil,
+      @max_input_tokens : UInt64? = nil,
+      @max_output_tokens : UInt64? = nil,
+      @mode : String? = nil,
+      @supports_vision : Bool? = nil,
+      @supports_function_calling : Bool? = nil,
+      @supports_reasoning : Bool? = nil,
+      @supports_structured_output : Bool? = nil,
+      @supports_audio_input : Bool? = nil,
+      @supports_audio_output : Bool? = nil,
+      @supports_prompt_caching : Bool? = nil,
+      @tiers : Array(ModelTier) = [] of ModelTier
+    )
     end
   end
 
@@ -2905,7 +3364,16 @@ module LiterLlm
     getter output_cost_per_audio_token : Float64?
     # Cost in USD per reasoning output token within this tier.
     getter output_cost_per_reasoning_token : Float64?
-    def initialize
+    def initialize(
+      @min_context_tokens : UInt64 = 0,
+      @input_cost_per_token : Float64 = 0.0,
+      @output_cost_per_token : Float64 = 0.0,
+      @cache_read_input_token_cost : Float64? = nil,
+      @cache_creation_input_token_cost : Float64? = nil,
+      @input_cost_per_audio_token : Float64? = nil,
+      @output_cost_per_audio_token : Float64? = nil,
+      @output_cost_per_reasoning_token : Float64? = nil
+    )
     end
   end
 
@@ -2919,7 +3387,11 @@ module LiterLlm
     getter model_limits : Hash(String, Float64) = {} of String => Float64
     # Whether to reject requests or merely warn when a limit is exceeded.
     getter enforcement : Enforcement = Enforcement::Hard
-    def initialize
+    def initialize(
+      @global_limit : Float64? = nil,
+      @model_limits : Hash(String, Float64) = {} of String => Float64,
+      @enforcement : Enforcement = Enforcement::Hard
+    )
     end
   end
 
@@ -2932,7 +3404,11 @@ module LiterLlm
     getter ttl : Int64 = 300000
     # Storage backend to use.
     getter backend : CacheBackend = CacheBackend.from_json("{\"type\": \"memory\"}")
-    def initialize
+    def initialize(
+      @max_entries : UInt64 = 256,
+      @ttl : Int64 = 300000,
+      @backend : CacheBackend = CacheBackend.from_json("{\"type\": \"memory\"}")
+    )
     end
   end
 
@@ -2941,7 +3417,7 @@ module LiterLlm
   # The error value is shared so every follower receives the same upstream
   # failure without cloning the underlying error.
   class SingleflightResult
-    # Wraps the owned FFI handle; do not construct directly.
+    # Wraps the FFI handle; do not construct directly.
     def initialize(@handle : Void*)
     end
     # Raw handle for passing back across the C ABI.
@@ -2962,7 +3438,11 @@ module LiterLlm
     getter tpm : UInt64?
     # Fixed window duration (defaults to 60 s).
     getter window : Int64 = 60000
-    def initialize
+    def initialize(
+      @rpm : UInt32? = nil,
+      @tpm : UInt64? = nil,
+      @window : Int64 = 60000
+    )
     end
   end
 
@@ -2975,7 +3455,11 @@ module LiterLlm
     getter embedding : Array(Float64) = [] of Float64
     # Model to route to when this intent is detected.
     getter model : String = ""
-    def initialize
+    def initialize(
+      @name : String = "",
+      @embedding : Array(Float64) = [] of Float64,
+      @model : String = ""
+    )
     end
   end
 
@@ -2999,7 +3483,12 @@ module LiterLlm
     # Filesystem path for the on-disk cache. `None` uses a default path
     # under `std::env::temp_dir()`.
     getter cache_path : String?
-    def initialize
+    def initialize(
+      @enabled : Bool = false,
+      @source_url : String = "",
+      @ttl_seconds : UInt64 = 86400,
+      @cache_path : String? = nil
+    )
     end
   end
 
@@ -3053,14 +3542,14 @@ module LiterLlm
   # Register a custom provider in the global runtime registry.
   def self.register_custom_provider(config : CustomProviderConfig) : Nil
     __handle_config = LibLiterllm.custom_provider_config_from_json(config.to_json)
-    __result = LibLiterllm.register_custom_provider(__handle_config)
+    LibLiterllm.register_custom_provider(__handle_config)
     __code = LibLiterllm.last_error_code
     if __code != 0
       __ctx_ptr = LibLiterllm.last_error_context
       raise String.new(__ctx_ptr) unless __ctx_ptr.null?
       raise "unknown error"
     end
-    __result
+    nil
     LibLiterllm.custom_provider_config_free(__handle_config)
   end
 
@@ -3172,14 +3661,14 @@ module LiterLlm
 
   # Assert that `current_len + incoming` does not exceed `limit`.
   def self.check_bound(context : String, current_len : UInt64, incoming : UInt64, limit : UInt64) : Nil
-    __result = LibLiterllm.check_bound(context, current_len, incoming, limit)
+    LibLiterllm.check_bound(context, current_len, incoming, limit)
     __code = LibLiterllm.last_error_code
     if __code != 0
       __ctx_ptr = LibLiterllm.last_error_context
       raise String.new(__ctx_ptr) unless __ctx_ptr.null?
       raise "unknown error"
     end
-    __result
+    nil
   end
 
   # Install the `ring` crypto provider as the rustls process default, idempotently.
@@ -3190,14 +3679,14 @@ module LiterLlm
 
   # Install the overlay registry from a raw catalog JSON string, bypassing
   def self.install_catalog_overlay_from_str(catalog_json : String) : Nil
-    __result = LibLiterllm.install_catalog_overlay_from_str(catalog_json)
+    LibLiterllm.install_catalog_overlay_from_str(catalog_json)
     __code = LibLiterllm.last_error_code
     if __code != 0
       __ctx_ptr = LibLiterllm.last_error_context
       raise String.new(__ctx_ptr) unless __ctx_ptr.null?
       raise "unknown error"
     end
-    __result
+    nil
   end
 
   # Clear the overlay registry, reverting `completion_cost`,
